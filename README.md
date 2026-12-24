@@ -1,0 +1,16 @@
+# Classio V1
+
+## Fonctionnalités
+
+- V1 : Authentification et gestion des profils
+
+## Installation (base neuve)
+
+Prérequis : Node.js 18.18 ou plus et MySQL.
+
+1. Copier `.env.example` vers `.env.local`, puis renseigner la base, `JWT_SECRET`, `ADMIN_EMAIL` et `ADMIN_PASSWORD`.
+2. `npm ci`
+3. `npm run setup` (attention : efface la base indiquée dans `DB_NAME`)
+4. `npm run dev`
+
+Le schéma de base de données et le noyau serveur (`lib/`) sont partagés : ils contiennent déjà des éléments utilisés par les versions suivantes.

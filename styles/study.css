@@ -1,0 +1,194 @@
+.study8 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.study8 label {
+  display: block;
+  font-weight: 650;
+  color: #164839;
+}
+.study8 :is(textarea, input:not([type='radio']), select) {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  margin-top: 5px;
+  border: 1px solid #cddfd7;
+  border-radius: 12px;
+  padding: 10px;
+  background: white;
+  font-weight: 400;
+}
+.study8 :is(input, textarea, select):focus {
+  outline: 2px solid #6bcaa3;
+}
+.study8 input[type='radio'] {
+  accent-color: #107654;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.study8 .choice8 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid #d8e7df;
+  border-radius: 12px;
+  cursor: pointer;
+  margin: 7px 0;
+}
+.choice8:has(:checked),
+.note8 {
+  background: #ebf8f2;
+  color: #12543e;
+}
+.note8 {
+  padding: 14px;
+  border-radius: 15px;
+}
+.study8 progress {
+  display: block;
+  width: 100%;
+  height: 9px;
+  border: 0;
+  border-radius: 9px;
+  overflow: hidden;
+  accent-color: #109262;
+  background: #deebe5;
+}
+.study8 progress::-webkit-progress-bar {
+  background: #deebe5;
+}
+.study8 progress::-webkit-progress-value {
+  background: #109262;
+  border-radius: 9px;
+}
+.heading8 {
+  background: linear-gradient(115deg, #073e32, #116b50);
+  color: white;
+  border-radius: 22px;
+  padding: clamp(18px, 4vw, 32px);
+}
+.heading8 h1,
+.heading8 h2,
+.heading8 p {
+  color: white;
+}
+.heading8 small {
+  color: #a7f3d0;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.study8 .row8 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+.study8 .row8 > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.study8 summary {
+  cursor: pointer;
+}
+.study8 .item8 {
+  border-top: 1px solid #e1ebe6;
+  padding: 16px 0;
+}
+.study8 video,
+.study8 audio {
+  width: 100%;
+  max-height: 55vh;
+  border-radius: 14px;
+}
+.study8 button:disabled {
+  opacity: 0.55;
+}
+.award9 {
+  padding: clamp(20px, 4vw, 56px);
+  background: #fffef9;
+  color: #164338;
+  text-align: center;
+  border: 6px double #1b6250;
+  outline: 1px solid #c2a463;
+  outline-offset: -14px;
+}
+.award9 > * {
+  margin: 14px auto;
+}
+.award9 h1 {
+  font:
+    clamp(26px, 4vw, 48px) Georgia,
+    serif;
+  color: #184b3d;
+}
+.award9 h2 {
+  font:
+    bold clamp(26px, 4vw, 44px) Georgia,
+    serif;
+  color: #18624f;
+}
+.award9 h3 {
+  font:
+    600 24px Georgia,
+    serif;
+}
+.award9 .seal9 {
+  display: flex;
+  justify-content: center;
+  color: #946f21;
+}
+.award9 footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 13px;
+}
+.award9 footer img {
+  max-width: 180px;
+  margin: auto;
+}
+.award9 footer .qr9 {
+  width: 125px;
+}
+@media print {
+  body:has(.award9) :is(aside, header, nav, .fixed, .print\:hidden) {
+    display: none !important;
+  }
+  body:has(.award9) .lg\:pl-64,
+  body:has(.award9) main {
+    padding: 0 !important;
+  }
+  body:has(.award9) * {
+    animation: none !important;
+    transform: none !important;
+  }
+  body:has(.award9),
+  body:has(.award9) .min-h-screen {
+    background: white !important;
+    min-height: 0 !important;
+  }
+  .award9 {
+    break-inside: avoid;
+    margin: 0 !important;
+    padding: 30px;
+  }
+  .award9 h1,
+  .award9 h2 {
+    font-size: 32px;
+  }
+}
+.study8 label.choice8 input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:#18664d;flex-shrink:0}
+.study8 .actions10{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}
+.study8 .badge10{background:#e6f6e9;color:#13563d;font-size:.82rem;font-weight:700;padding:.32rem .7rem;border-radius:20px}
+.study8 .line10{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem;padding:1rem 0;border-bottom:1px solid #e4eee9;width:100%;text-align:left}
+.study8 button.line10:hover{background:#f4faf3}
+.study8 .line10:last-child{border:0}
+.study8 .line10 small{display:block;color:#49695e;margin-top:.22rem}
+.study8 .line10 strong{color:#12442e}
+.study8 .line10>*{min-width:0}

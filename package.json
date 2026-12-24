@@ -1,0 +1,42 @@
+{
+  "name": "classio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plateforme educative etudiants et professeurs",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "scripts": {
+    "dev": "node server.js",
+    "build": "next build",
+    "start": "cross-env NODE_ENV=production node server.js",
+    "setup": "node scripts/setup.js schema",
+    "upgrade": "node scripts/setup.js upgrade",
+    "admin": "node scripts/setup.js admin",
+    "seed": "node scripts/seed.js",
+    "migrate": "node scripts/migrate.js"
+  },
+  "dependencies": {
+    "@next/env": "^14.2.0",
+    "bcrypt": "^6.0.0",
+    "cookie": "^0.7.2",
+    "jsonwebtoken": "^9.0.2",
+    "jsqr": "^1.4.0",
+    "lucide-react": "^0.469.0",
+    "multer": "^2.0.0",
+    "mysql2": "^3.11.0",
+    "next": "^14.2.0",
+    "nodemailer": "^7.0.13",
+    "qrcode": "^1.5.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.20",
+    "cross-env": "^7.0.3",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17"
+  }
+}
