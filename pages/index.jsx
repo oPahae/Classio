@@ -44,6 +44,10 @@ export default function Home() {
               Choisissez une formation, rejoignez vos cours en ligne, posez vos questions et retrouvez vos documents au même endroit.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/catalogue" className="inline-flex items-center gap-2 rounded-xl bg-pistachio-400 px-5 py-3 text-sm font-semibold text-forest-900 hover:bg-pistachio-300">
+                Voir les formations
+                <ArrowRight className="h-4 w-4" />
+              </Link>
               
               <Link href="/login" className="inline-flex items-center rounded-xl border border-forest-200 bg-white px-5 py-3 text-sm font-semibold text-ink-700 hover:bg-forest-50">
                 J'ai déjà un compte

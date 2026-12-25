@@ -1,8 +1,9 @@
-# Classio V1
+# Classio V2
 
 ## Fonctionnalités
 
 - V1 : Authentification et gestion des profils
+- V2 : Formations et inscriptions
 
 ## Installation (base neuve)
 
