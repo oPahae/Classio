@@ -266,8 +266,8 @@ export function Dashboard({ d, user }) {
         )}
       </section>
       
-      
-      
+      {admin && <RoomUsage {...{ d, period }} />}
+      {admin && <Insights d={d} period={period} />}
       
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         {Object.entries(stats).map(([k, v]) => (
@@ -286,6 +286,59 @@ export function Dashboard({ d, user }) {
         </>
       ) : (
         <>
+          <div className="grid gap-5 md:grid-cols-2">
+            <section className="panel">
+              <Link className="font-bold" href="/campus/lessons">
+                Prochaines séances →
+              </Link>
+              {!ls.some((l) => l.dayDate >= day && l.state === 'Programmée') && (
+                <p className="mt-4 text-sm">Aucun cours prévu.</p>
+              )}
+              {ls
+                .filter((l) => l.dayDate >= day && l.state === 'Programmée')
+                .sort((a, b) => (a.dayDate + a.starts).localeCompare(b.dayDate + b.starts))
+                .slice(0, 6)
+                .map((l) => (
+                  <div key={l.id} className="mt-3 rounded-xl bg-paper p-3 text-sm">
+                    {title('lessons', l, d)} · {d.rooms.find((r) => r.id === l.roomId)?.name || l.mode}
+                  </div>
+                ))}
+            </section>
+            {student ? (
+              <section className="panel">
+                <h3 className="font-bold">Suivi</h3>
+                {d.results
+                  .slice(-3)
+                  .reverse()
+                  .map((r) => {
+                    const exam = d.exams.find((e) => e.id === r.examId);
+                    return (
+                      <p key={r.id} className="mt-3 text-sm">
+                        {exam?.name} · {r.score}/{exam?.scale}
+                      </p>
+                    );
+                  })}
+                {averages(d, d.results).map((t, i) => (
+                  <p className="mt-3" key={i}>
+                    {t}
+                  </p>
+                ))}
+                <Link href="/campus/courses" className="action mt-6">
+                  Voir les formations
+                </Link>
+              </section>
+            ) : (
+              <Bars
+                label="Appels enregistrés"
+                items={Object.fromEntries(
+                  ['Présent', 'Absent', 'En retard', 'Absence justifiée'].map((s) => [
+                    s,
+                    att.filter((a) => a.state === s).length,
+                  ]),
+                )}
+              />
+            )}
+          </div>
           {(student || teacher) && (
             <div className="grid gap-5 md:grid-cols-2">
               <div className="panel">

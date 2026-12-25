@@ -134,7 +134,7 @@ function Settings({ r, d, user, show }) {
         <Info k="centers" {...{ r, d, user }} />
       </section>
       <div className="grid gap-4 sm:grid-cols-3">
-        {['reception', 'courses'].map((t) => (
+        {['reception', 'rooms', 'courses'].map((t) => (
           <Link href={'/campus/' + t} className="panel" key={t}>
             <p className="kicker">{entities[t][0]}</p>
             <strong className="flex justify-between text-2xl">

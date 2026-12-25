@@ -1,9 +1,10 @@
-# Classio V2
+# Classio V3
 
 ## Fonctionnalités
 
 - V1 : Authentification et gestion des profils
 - V2 : Formations et inscriptions
+- V3 : Planning, presences et seances en ligne
 
 ## Installation (base neuve)
 
