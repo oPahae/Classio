@@ -219,7 +219,7 @@ export function Dashboard({ d, user }) {
       months[key] = (months[key] || 0) + 1;
     }
   }
-  const contacts = useApi(null);
+  const contacts = useApi(student || teacher ? '/api/messages/conversations' : null);
   const notices = useApi(student || teacher ? '/api/notifications' : null);
   useLive(() => {
     if (student || teacher) {
@@ -341,6 +341,22 @@ export function Dashboard({ d, user }) {
           </div>
           {(student || teacher) && (
             <div className="grid gap-5 md:grid-cols-2">
+              <div className="panel">
+                <Link className="font-bold" href={'/' + user.role + '/messages'}>
+                  Messages récents →
+                </Link>
+                {!contacts.data?.contacts.some((c) => c.lastMessageAt) && (
+                  <p className="mt-3 text-sm">Aucun message.</p>
+                )}
+                {contacts.data?.contacts
+                  .filter((c) => c.lastMessageAt && !c.archived)
+                  .slice(0, 3)
+                  .map((c) => (
+                    <p key={c.id} className="mt-3 truncate text-sm">
+                      <Person name={c.fullName} src={c.avatarUrl} /> · {c.lastPreview}
+                    </p>
+                  ))}
+              </div>
               <div className="panel">
                 <h3 className="font-bold">Notifications récentes</h3>
                 {!notices.data?.notifications.length && <p className="mt-3 text-sm">Aucune notification.</p>}

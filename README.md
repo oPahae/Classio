@@ -1,10 +1,11 @@
-# Classio V3
+# Classio V4
 
 ## Fonctionnalités
 
 - V1 : Authentification et gestion des profils
 - V2 : Formations et inscriptions
 - V3 : Planning, presences et seances en ligne
+- V4 : Messagerie et documents
 
 ## Installation (base neuve)
 
