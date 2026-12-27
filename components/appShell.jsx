@@ -289,7 +289,7 @@ export default function AppShell({ user, title, children, wide = false }) {
           icon: Wallet,
         })
         .concat({ href: '/feedback', label: 'Bugs et avis', icon: MessageSquarePlus })
-        .filter((x) => x.href.startsWith('/campus/') || ['/teacher/meetings', '/student/meetings', '/teacher/messages', '/student/messages', '/teacher/documents', '/student/documents', '/modules', '/homework'].includes(x.href));
+        .filter((x) => x.href.startsWith('/campus/') || ['/teacher/meetings', '/student/meetings', '/teacher/messages', '/student/messages', '/teacher/documents', '/student/documents', '/modules', '/homework', '/student/reviews', '/feedback'].includes(x.href));
 
   const PageIcon = parent
     ? nav[Number(router.query.tab) || 0]?.icon || Leaf

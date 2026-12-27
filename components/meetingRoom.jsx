@@ -780,7 +780,7 @@ export default function MeetingRoom({ user, meetingId, backHref }) {
               <h1 className="mt-3 text-xl font-bold tracking-tight text-forest-900">{meeting.title}</h1>
               <p className="mt-1 text-sm text-ink-500">
                 Animée par{' '}
-                {false ? (
+                {user.role === 'student' ? (
                   <a
                     href={`/student/teacher/${meeting.teacherId}`}
                     target="_blank"
@@ -1080,7 +1080,7 @@ export default function MeetingRoom({ user, meetingId, backHref }) {
                         <span className="mb-0.5 text-[11px] text-ink-400">
                           {message.from.socketId === selfIdRef.current ? (
                             'Vous'
-                          ) : false ? (
+                          ) : message.from.role === 'teacher' && user.role === 'student' ? (
                             <a
                               href={`/student/teacher/${message.from.userId}`}
                               target="_blank"

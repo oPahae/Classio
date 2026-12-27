@@ -1,5 +1,6 @@
 import { Person } from './controls';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 import {
   MoreHorizontal,
@@ -42,7 +43,16 @@ import {
 } from './ui';
 
 function NameLink({ viewer, person, className }) {
-  if (viewer) return <span className={className}>{person.fullName}</span>;
+  if (viewer.role !== 'student') return <span className={className}>{person.fullName}</span>;
+  return (
+    <Link
+      href={`/student/teacher/${person.id}?from=chat`}
+      onClick={(event) => event.stopPropagation()}
+      className={`${className} hover:underline`}
+    >
+      {person.fullName}
+    </Link>
+  );
 }
 
 function PendingFile({ file, onRemove }) {

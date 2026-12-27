@@ -377,7 +377,11 @@ function Directory({ k, d, user, show, refresh }) {
                             <UserPlus size={15} /> Affecter
                           </button>
                         )}
-                        
+                        {k === 'teachers' && mine && (
+                          <Link className="soft" href={'/student/teacher/' + r.id}>
+                            Avis
+                          </Link>
+                        )}
                         {k === 'exams' && (
                           <Link className="soft" href={'/campus/results?exam=' + r.id}>
                             Résultats

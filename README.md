@@ -1,4 +1,4 @@
-# Classio V5
+# Classio V6
 
 ## Fonctionnalités
 
@@ -7,6 +7,7 @@
 - V3 : Planning, presences et seances en ligne
 - V4 : Messagerie et documents
 - V5 : Suivi pedagogique : modules, quiz, devoirs, examens
+- V6 : Avis et retours
 
 ## Installation (base neuve)
 
