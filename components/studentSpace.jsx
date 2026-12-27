@@ -151,7 +151,10 @@ export function StudentProfile({ user, d, show }) {
               <Link href={active.length ? '/campus/enrollments' : '/campus/courses'} className="soft">
                 {active.length ? 'Mes inscriptions' : 'Choisir une formation'}
               </Link>
-              
+              <Link href="/campus/progress" className="action">
+                <TrendingUp size={16} />
+                Ma progression
+              </Link>
             </div>
           </section>
         </div>

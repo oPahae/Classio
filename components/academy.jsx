@@ -268,7 +268,11 @@ export function Dashboard({ d, user }) {
       
       {admin && <RoomUsage {...{ d, period }} />}
       {admin && <Insights d={d} period={period} />}
-      
+      {student && (
+        <Link className="action" href="/campus/progress">
+          Ma progression et mon cahier de cours →
+        </Link>
+      )}
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         {Object.entries(stats).map(([k, v]) => (
           <div key={k} className="panel">
@@ -306,7 +310,9 @@ export function Dashboard({ d, user }) {
             </section>
             {student ? (
               <section className="panel">
-                <h3 className="font-bold">Suivi</h3>
+                <Link className="font-bold" href="/campus/results">
+                  Moyennes par groupe →
+                </Link>
                 {d.results
                   .slice(-3)
                   .reverse()

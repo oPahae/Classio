@@ -163,6 +163,16 @@ export function Info({ d, r, k, user }) {
   );
   return (
     <dl className="grid gap-4 sm:grid-cols-2">
+      {k === 'courses' && user.role === 'director' && (
+        <div className="sm:col-span-2">
+          <dt className="kicker">Programme pédagogique</dt>
+          <dd>
+            <Link className="soft" href={'/modules?courseId=' + r.id}>
+              Gérer les modules →
+            </Link>
+          </dd>
+        </div>
+      )}
       {fs.map((f) => {
         const val = r[f.key];
         return (

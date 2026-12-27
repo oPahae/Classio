@@ -1,4 +1,4 @@
-# Classio V4
+# Classio V5
 
 ## Fonctionnalités
 
@@ -6,6 +6,7 @@
 - V2 : Formations et inscriptions
 - V3 : Planning, presences et seances en ligne
 - V4 : Messagerie et documents
+- V5 : Suivi pedagogique : modules, quiz, devoirs, examens
 
 ## Installation (base neuve)
 
