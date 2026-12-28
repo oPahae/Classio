@@ -33,6 +33,8 @@ app.prepare().then(() => {
   global.io = io;
   attachSocketServer(io);
   const remind=()=>require("./lib/mail").reminders().catch(()=>console.warn("Rappels indisponibles")); remind(); setInterval(remind,300000).unref();
+  const due=()=>require('./lib/finance').remind().catch(()=>console.warn('Relances financières indisponibles'));
+  due();setInterval(due,3600000).unref();
   httpServer.listen(port, hostname, () => {
     console.log(`Classio est disponible sur http://${hostname}:${port} (${dev ? 'développement' : 'production'})`);
   });

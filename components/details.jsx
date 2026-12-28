@@ -285,7 +285,11 @@ export function Details({ k, r, d, user, show }) {
                   : 'En attente de 4 étudiants · ' + r.enrolled + ' / 4'}
             </p>
           )}
-          
+          {student && ['director', 'receptionist'].includes(user.role) && (
+            <Link className="soft" href={'/finance?student=' + uid}>
+              Factures et paiements
+            </Link>
+          )}
           {r.createdAt && <span>Compte créé le {date(r.createdAt)}</span>}
         </div>
         {edit && (

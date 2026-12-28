@@ -265,7 +265,7 @@ export function Dashboard({ d, user }) {
           </div>
         )}
       </section>
-      
+      {user.role === 'director' && <DashboardFinance period={period} />}
       {admin && <RoomUsage {...{ d, period }} />}
       {admin && <Insights d={d} period={period} />}
       {student && (
@@ -283,7 +283,7 @@ export function Dashboard({ d, user }) {
       </div>
       {user.role === 'super_admin' ? (
         <>
-          
+          <Overview compact />
           <Link href="/campus/centers" className="action">
             Gérer les centres
           </Link>
