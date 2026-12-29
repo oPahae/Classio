@@ -1,4 +1,4 @@
-# Classio V7
+# Classio V8
 
 ## Fonctionnalités
 
@@ -9,6 +9,7 @@
 - V5 : Suivi pedagogique : modules, quiz, devoirs, examens
 - V6 : Avis et retours
 - V7 : Finances et paiements PayPal
+- V8 : Tests de niveau et certificats
 
 ## Installation (base neuve)
 

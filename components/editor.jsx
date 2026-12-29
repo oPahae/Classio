@@ -11,6 +11,31 @@ import { useToast } from './toast';
 import { today, Pick, Slot, Badge, options, label, roster, date } from './controls';
 import { Agenda, Roll, Results, Attendance } from './teaching';
 import { Overview, Details, Info, Related } from './details';
+function TestInfo({ r }) {
+  const { data, error } = useApi('/api/orientation?student=' + r.studentId + '&course=' + r.courseId);
+  if (!data) return <p className="sm:col-span-2">{error || 'Recherche des tests…'}</p>;
+  return (
+    <div className="note8 sm:col-span-2">
+      <b>Tests de niveau</b>
+      {!data.length && <p>Aucun test passé dans ce centre.</p>}
+      {!data.some((t) => t.courseId === +r.courseId) && !!data.length && (
+        <p>Aucun test pour cette formation.</p>
+      )}
+      {data.map((t) => (
+        <div className="mt-2" key={t.id}>
+          <b>
+            {t.courseId === +r.courseId ? 'Cette formation' : t.course || 'Ancien test'} · {t.title}
+          </b>
+          <p>
+            {date(t.sent)} ·{' '}
+            {t.total == null ? 'Expression écrite en attente' : t.total + '/100 · Niveau ' + t.band}
+          </p>
+          {t.suggestions.length > 0 && <p>Groupes compatibles · {t.suggestions.join(', ')}</p>}
+        </div>
+      ))}
+    </div>
+  );
+}
 function Questions({ items = [], set, write }) {
   function change(i, key, v) {
     set(items.map((x, j) => (j === i ? { ...x, [key]: v } : x)));
@@ -302,7 +327,11 @@ export function Editor({ box, d, user, show, close, refresh, offer }) {
                 return <Questions key={key} items={r.questions || []} write set={(v) => set(key, v)} />;
               return (
                 <Fragment key={key}>
-                  
+                  {k === 'enrollments' &&
+                    role === 'director' &&
+                    key === 'cohortId' &&
+                    r.studentId &&
+                    r.courseId && <TestInfo key={r.studentId + '-' + r.courseId} r={r} />}
                   <div className={file || type === 'area' ? 'sm:col-span-2' : ''}>
                     <label htmlFor={attrs.id} className="mb-1 block text-sm font-semibold">
                       {l}

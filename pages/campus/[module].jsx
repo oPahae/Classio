@@ -100,7 +100,7 @@ function Workspace({ k, d, user, refresh }) {
       )}
       {active && <Editor key={stack.length} {...common} box={active} close={close} offer={offer} />}
       <ConfirmModal
-        open={false}
+        open={!!completed}
         title="Inscription terminée"
         message="Souhaitez-vous préparer le certificat de fin de formation maintenant ?"
         confirmLabel="Préparer le certificat"
