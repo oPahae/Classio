@@ -1,4 +1,4 @@
-# Classio V8
+# Classio V9
 
 ## Fonctionnalités
 
@@ -10,6 +10,7 @@
 - V6 : Avis et retours
 - V7 : Finances et paiements PayPal
 - V8 : Tests de niveau et certificats
+- V9 : Espace parent
 
 ## Installation (base neuve)
 
