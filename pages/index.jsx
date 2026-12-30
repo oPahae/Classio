@@ -48,7 +48,7 @@ export default function Home() {
                 Voir les formations
                 <ArrowRight className="h-4 w-4" />
               </Link>
-              
+              <Link className="soft" href="/contact">Contacter un centre</Link>
               <Link href="/login" className="inline-flex items-center rounded-xl border border-forest-200 bg-white px-5 py-3 text-sm font-semibold text-ink-700 hover:bg-forest-50">
                 J'ai déjà un compte
               </Link>

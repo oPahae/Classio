@@ -55,7 +55,11 @@ export default function Catalog({ d, refresh }) {
       <div className="hero">
         <p>Catalogue</p>
         <h1>Choisir une formation</h1>
-        
+        {!d && (
+          <Link href="/contact" className="soft">
+            Contacter un centre
+          </Link>
+        )}
       </div>
       {error ||
         (!data ? (
@@ -145,6 +149,46 @@ export default function Catalog({ d, refresh }) {
             )}
             <p className="kicker">Créneau souhaité</p>
             <Slot value={time} set={prefer} />
+            <label className="block font-semibold">
+              Code de réduction ou de parrainage
+              <input
+                className="mt-2 w-full rounded-xl border p-3"
+                value={couponCode}
+                disabled={busy}
+                onChange={(e) => {
+                  code(e.target.value);
+                  show(null);
+                }}
+              />
+            </label>
+            {couponCode && (
+              <button
+                className="soft"
+                disabled={busy}
+                onClick={async () => {
+                  wait(true);
+                  try {
+                    show(
+                      await api('/api/offers', {
+                        method: 'POST',
+                        json: { action: 'preview', courseId: offer.id, code: couponCode },
+                      }),
+                    );
+                  } catch (e) {
+                    toast.error(e.message);
+                  } finally {
+                    wait(false);
+                  }
+                }}
+              >
+                Vérifier le code
+              </button>
+            )}
+            {preview && (
+              <p className="note8">
+                Remise de {+preview.percent} % · Total estimé {dh(preview.total)}
+              </p>
+            )}
             <button className="action" disabled={busy} onClick={apply}>
               Envoyer ma demande
             </button>

@@ -288,8 +288,7 @@ export default function AppShell({ user, title, children, wide = false }) {
             }[user.role] || 'Finances',
           icon: Wallet,
         })
-        .concat({ href: '/feedback', label: 'Bugs et avis', icon: MessageSquarePlus })
-        .filter((x) => x.href.startsWith('/campus/') || ['/teacher/meetings', '/student/meetings', '/teacher/messages', '/student/messages', '/teacher/documents', '/student/documents', '/modules', '/homework', '/student/reviews', '/feedback', '/finance', '/overview', '/placement', '/certificates', '/families'].includes(x.href));
+        .concat({ href: '/feedback', label: 'Bugs et avis', icon: MessageSquarePlus });
 
   const PageIcon = parent
     ? nav[Number(router.query.tab) || 0]?.icon || Leaf

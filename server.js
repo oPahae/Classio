@@ -31,6 +31,7 @@ app.prepare().then(() => {
     cors: process.env.NEXT_PUBLIC_APP_URL ? { origin: process.env.NEXT_PUBLIC_APP_URL, credentials: true } : undefined
   });
   global.io = io;
+  const outreach=()=>require("./lib/outreach").tick().catch(()=>console.warn("CRM indisponible, vérifiez la migration V10")); outreach(); setInterval(outreach,60000).unref();
   attachSocketServer(io);
   const remind=()=>require("./lib/mail").reminders().catch(()=>console.warn("Rappels indisponibles")); remind(); setInterval(remind,300000).unref();
   const due=()=>require('./lib/finance').remind().catch(()=>console.warn('Relances financières indisponibles'));
